@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedido Confirmado - NexoStore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="confirmacao.css">
+</head>
+
+<body>
+
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+
+  <main class="container">
+    
+
+    <section class="confirmation-hero card">
+      <div class="confirmation-icon success-animation">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h1 class="confirmation-title">Pedido Confirmado!</h1>
+      <p class="confirmation-subtitle">Obrigado por comprar na <strong class="brand-gradient">NexoStore</strong></p>
+      <p class="order-number">Número do pedido: <strong id="orderNumber">---</strong></p>
+      <p class="confirmation-message">Seu pedido foi processado com sucesso. Em breve você receberá um e-mail com todos os detalhes.</p>
+    </section>
+
+
+    <section class="timeline-card card">
+      <h2 class="card-title"><i class="fa-solid fa-list-check"></i> Acompanhe seu pedido</h2>
+      <div class="timeline">
+        <div class="timeline-step completed">
+          <div class="timeline-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <span>Pedido realizado</span>
+          <small>Hoje, 14:30</small>
+        </div>
+        
+        <div class="timeline-step active">
+          <div class="timeline-icon">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <span>Em processamento</span>
+          <small>Em andamento</small>
+        </div>
+        
+        <div class="timeline-step">
+          <div class="timeline-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+          <span>Preparando envio</span>
+          <small>Próximo passo</small>
+        </div>
+        
+        <div class="timeline-step">
+          <div class="timeline-icon">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+          <span>Enviado</span>
+          <small>---</small>
+        </div>
+        
+        <div class="timeline-step">
+          <div class="timeline-icon">
+            <i class="fa-solid fa-house"></i>
+          </div>
+          <span>Entregue</span>
+          <small>---</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="order-details-grid">
+      <section class="detail-card card">
+        <h3 class="detail-title"><i class="fa-solid fa-receipt"></i> Detalhes do pedido</h3>
+        
+        <div class="detail-item">
+          <span>Data do pedido</span>
+          <strong id="orderDate">---</strong>
+        </div>
+        
+        <div class="detail-item">
+          <span>Método de pagamento</span>
+          <div class="payment-method-badge" id="paymentMethod">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>---</span>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <span>Subtotal</span>
+          <span id="orderSubtotal">---</span>
+        </div>
+        
+        <div class="detail-item">
+          <span>Frete</span>
+          <span id="orderShipping">---</span>
+        </div>
+        
+        <div class="detail-item total-item">
+          <span>Total pago</span>
+          <strong id="orderTotal">---</strong>
+        </div>
+      </section>
+
+      <section class="detail-card card">
+        <h3 class="detail-title"><i class="fa-solid fa-location-dot"></i> Endereço de entrega</h3>
+        
+        <div class="address-info">
+          <strong id="deliveryName">---</strong>
+          <p id="deliveryAddress">---</p>
+          <p id="deliveryCity">---</p>
+          <p id="deliveryContact">---</p>
+        </div>
+
+        <div class="delivery-estimate">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <strong>Previsão de entrega:</strong>
+            <p>3-5 dias úteis</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card card">
+        <h3 class="detail-title"><i class="fa-solid fa-box-open"></i> Itens do pedido</h3>
+        
+        <div class="products-container" id="orderItems">
+    
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="detail-item">
+          <span>Quantidade total</span>
+          <strong id="totalQuantity">---</strong>
+        </div>
+      </section>
+    </div>
+
+    <section class="actions-card card">
+      <h2 class="card-title"><i class="fa-solid fa-bolt"></i> Ações rápidas</h2>
+      
+      <div class="actions-grid">
+        <a href="#" class="btn btn-primary action-btn" id="printOrder">
+          <i class="fa-solid fa-print"></i> Imprimir pedido
+        </a>
+        
+        <a href="#" class="btn btn-whatsapp action-btn" id="whatsappSupport">
+          <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+        </a>
+        
+        <a href="mailto:suporte@nexostore.com" class="btn btn-secondary action-btn">
+          <i class="fa-solid fa-envelope"></i> Enviar e-mail
+        </a>
+        
+        <a href="index.html" class="btn btn-secondary action-btn">
+          <i class="fa-solid fa-store"></i> Continuar comprando
+        </a>
+      </div>
+      
+      <div class="help-section">
+        <h3 class="help-title"><i class="fa-solid fa-circle-info"></i> Precisa de ajuda?</h3>
+        <p class="help-text">
+          Entre em contato com nosso suporte pelo telefone <strong>(82) 994051807</strong> 
+          ou pelo e-mail <strong>suporte@nexostore.com</strong>. Estamos disponíveis 
+          de segunda a sexta, das 9h às 18h.
+        </p>
+      </div>
+    </section>
+
+    <section class="security-card card">
+      <div class="security-content">
+        <div class="security-info">
+          <h3 class="security-title"><i class="fa-solid fa-shield-check"></i> Compra 100% segura</h3>
+          <p class="security-text">
+            Sua transação foi processada com criptografia de ponta a ponta. 
+            Todos os seus dados estão protegidos e não são compartilhados com terceiros.
+          </p>
+        </div>
+        <div class="security-icon">
+          <div class="lock-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <span class="lock-text">SSL 256-bit</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="confirmation-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <h2 class="brand-gradient">NexoStore</h2>
+        </div>
+        <p class="footer-text">
+          Sua loja de tecnologia preferida. Qualidade e inovação em um só lugar.
+        </p>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Ajuda</h3>
+        <ul class="footer-list">
+          <li><a href="#" class="footer-link">Central de Ajuda</a></li>
+          <li><a href="#" class="footer-link">Rastrear Pedido</a></li>
+          <li><a href="#" class="footer-link">Política de Entrega</a></li>
+          <li><a href="#" class="footer-link">Trocas e Devoluções</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Formas de pagamento</h3>
+        <div class="payment-methods">
+          <span class="payment-method">Cartão</span>
+          <span class="payment-method">PIX</span>
+          <span class="payment-method">Boleto</span>
+          <span class="payment-method">2x sem juros</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; 2026 NexoStore. Todos os direitos reservados.<br>
+        São Miguel dos Campos - AL
+      </p>
+    </div>
+  </footer>
+
+  <div class="modal" id="trackingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-truck-fast"></i> Rastrear Pedido</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="tracking-info">
+        <div class="tracking-number">
+          <label>Código de rastreamento:</label>
+          <div class="code-display" id="trackingCode">BR123456789SP</div>
+          <button class="btn btn-secondary btn-full" id="copyTracking">
+            <i class="fa-regular fa-copy"></i> Copiar código
+          </button>
+        </div>
+        
+        <div class="tracking-steps" id="trackingSteps">
+
+        </div>
+        
+        <div class="tracking-actions">
+          <a href="#" class="btn btn-primary" target="_blank">
+            <i class="fa-solid fa-external-link"></i> Acompanhar nos Correios
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="confirmacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Dados de Entrega</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="container header-top-content">
+        <div class="brand">
+          <div class="logo">N</div>
+          <span class="brand-name">NexoStore</span>
+        </div>
+
+        <nav class="top-actions">
+          <button class="pill">
+            <i class="fa-solid fa-globe"></i>
+            <span>PT-BR</span>
+          </button>
+
+          <button class="pill">
+            <i class="fa-solid fa-user"></i>
+            <span>Entrar</span>
+          </button>
+
+          <button class="pill">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Carrinho</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main-content">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Pesquisar produtos..." />
+          <button id="btnBuscar" class="btn-primary">Buscar</button>
+        </div>
+
+        <div class="header-badges">
+          <div class="pill mini">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Seguro</span>
+          </div>
+          <div class="pill mini">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Entrega</span>
+          </div>
+          <div class="pill mini">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Pagamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="steps">
+    <div class="container steps-content">
+      <div class="step active">
+        <div class="step-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <span>Endereço</span>
+      </div>
+      <div class="line"></div>
+      <div class="step active">
+        <div class="step-icon"><i class="fa-solid fa-truck"></i></div>
+        <span>Frete</span>
+      </div>
+      <div class="line"></div>
+      <div class="step">
+        <div class="step-icon muted"><i class="fa-solid fa-credit-card"></i></div>
+        <span>Pagamento</span>
+      </div>
+      <div class="line"></div>
+      <div class="step">
+        <div class="step-icon muted"><i class="fa-solid fa-check"></i></div>
+        <span>Confirmação</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <section class="left">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-location-dot"></i> Endereço de entrega</h2>
+          <button id="btnEditarEndereco" class="btn-ghost">Editar</button>
+        </div>
+
+        <div class="address-box">
+          <div class="address-line">
+            <strong id="nomeCliente">Mozart Jr</strong>
+            <span class="tag">Principal</span>
+          </div>
+
+          <p id="enderecoCompleto" class="muted-text">
+            Rua Exemplo, 123 - Centro, Maceió - AL
+          </p>
+
+          <p class="muted-text">
+            CEP: <span id="cepCliente">11111-111</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-truck-fast"></i> Calcular frete</h2>
+        </div>
+
+        <div class="frete-grid">
+          <div class="input-group">
+            <label for="cepFrete">Digite seu CEP</label>
+            <input id="cepFrete" type="text" placeholder="00000-000" maxlength="9" />
+          </div>
+
+          <button id="btnCalcularFrete" class="btn-primary full">
+            Calcular
+          </button>
+
+          <div class="frete-result">
+            <div class="frete-item">
+              <span class="muted-text">Entrega estimada</span>
+              <strong id="prazoEntrega">—</strong>
+            </div>
+            <div class="frete-item">
+              <span class="muted-text">Valor do frete</span>
+              <strong id="valorFrete">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-bag-shopping"></i> Itens do pedido</h2>
+          <span class="badge" id="qtdItensBadge">2 itens</span>
+        </div>
+
+        <div class="product-list" id="listaProdutos">
+    
+          <div class="product">
+            <div class="product-img">📱</div>
+
+            <div class="product-info">
+              <strong class="product-title">Capa Anti-Impacto Premium</strong>
+              <span class="muted-text">Modelo: iPhone / Samsung</span>
+
+              <div class="product-actions">
+                <div class="qty">
+                  <button class="qty-btn" data-action="minus" data-id="1">-</button>
+                  <span class="qty-number" id="qtd-1">1</span>
+                  <button class="qty-btn" data-action="plus" data-id="1">+</button>
+                </div>
+
+                <button class="btn-danger" data-remove="1">
+                  <i class="fa-solid fa-trash"></i> Remover
+                </button>
+<button id="btnAdicionarManual" style="
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+">
+    ➕ Adicionar Mais Produtos
+</button>
+
+<script>
+
+document.getElementById('btnAdicionarManual').addEventListener('click', function() {
+    alert('Funcionalidade de adicionar produtos!');
+});
+</script>
+              </div>
+            </div>
+
+            <div class="product-price">
+              <span class="old">R$ 99,90</span>
+              <strong id="preco-1">R$ 79,90</strong>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="product-img">🔌</div>
+
+            <div class="product-info">
+              <strong class="product-title">Carregador Turbo 20W</strong>
+              <span class="muted-text">USB-C + Cabo</span>
+
+              <div class="product-actions">
+                <div class="qty">
+                  <button class="qty-btn" data-action="minus" data-id="2">-</button>
+                  <span class="qty-number" id="qtd-2">1</span>
+                  <button class="qty-btn" data-action="plus" data-id="2">+</button>
+                </div>
+
+                <button class="btn-danger" data-remove="2">
+                  <i class="fa-solid fa-trash"></i> Remover
+                </button>
+    <button id="btnAdicionarManual" style="
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+">
+    ➕ Adicionar Mais Produtos
+</button>
+
+<script>
+
+document.getElementById('btnAdicionarManual').addEventListener('click', function() {
+    alert('Adicionar produtos!');
+});
+</script>
+              </div>
+            </div>
+
+            <div class="product-price">
+              <span class="old">R$ 129,90</span>
+              <strong id="preco-2">R$ 89,90</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-receipt"></i> Resumo do pedido</h2>
+        </div>
+
+        <div class="resume">
+          <div class="row">
+            <span class="muted-text">Subtotal</span>
+            <strong id="subtotal">R$ 169,80</strong>
+          </div>
+
+          <div class="row">
+            <span class="muted-text">Frete</span>
+            <strong id="freteResumo">R$ 0,00</strong>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row total">
+            <span>Total</span>
+            <strong id="total">R$ 169,80</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sticky-bottom">
+        <button id="btnIrParaPagamento" class="btn-primary big full">
+          Ir para pagamento
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <p class="tiny muted-text">
+          Ao continuar, você concorda com os termos de compra.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal" id="modalEndereco">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar endereço</h3>
+        <button id="btnFecharModal" class="btn-close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="inpNome">Nome</label>
+          <input id="inpNome" type="text" placeholder="Seu nome" />
+        </div>
+
+        <div class="input-group">
+          <label for="inpEndereco">Endereço</label>
+          <input id="inpEndereco" type="text" placeholder="Rua, número, bairro, cidade - UF" />
+        </div>
+
+        <div class="input-group">
+          <label for="inpCep">CEP</label>
+          <input id="inpCep" type="text" placeholder="00000-000" maxlength="9" />
+        </div>
+
+        <button id="btnSalvarEndereco" class="btn-primary full">
+          Salvar
+        </button>
+      </div>
+    </div>  
+  </div>
+  
+  <script src="script-checkout.js"></script>
+</body>
+</html>

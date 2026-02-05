@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Pagamento</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="container header-top-content">
+        <div class="brand">
+          <div class="logo">N</div>
+          <span class="brand-name">NexoStore</span>
+        </div>
+
+        <nav class="top-actions">
+          <button class="pill">
+            <i class="fa-solid fa-globe"></i>
+            <span>PT-BR</span>
+          </button>
+
+          <button class="pill">
+            <i class="fa-solid fa-user"></i>
+            <span>Entrar</span>
+          </button>
+
+          <button class="pill">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Carrinho</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main-content">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Pesquisar produtos..." />
+          <button id="btnBuscar" class="btn-primary">Buscar</button>
+        </div>
+
+        <div class="header-badges">
+          <div class="pill mini">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Seguro</span>
+          </div>
+          <div class="pill mini">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Entrega</span>
+          </div>
+          <div class="pill mini">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Pagamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <section class="steps">
+    <div class="container steps-content">
+      <div class="step">
+        <div class="step-icon muted"><i class="fa-solid fa-location-dot"></i></div>
+        <span>Endereço</span>
+      </div>
+      <div class="line"></div>
+      <div class="step">
+        <div class="step-icon muted"><i class="fa-solid fa-truck"></i></div>
+        <span>Frete</span>
+      </div>
+      <div class="line"></div>
+      <div class="step active">
+        <div class="step-icon"><i class="fa-solid fa-credit-card"></i></div>
+        <span>Pagamento</span>
+      </div>
+      <div class="line"></div>
+      <div class="step">
+        <div class="step-icon muted"><i class="fa-solid fa-check"></i></div>
+        <span>Confirmação</span>
+      </div>
+    </div>
+  </section>
+
+
+  <main class="container layout">
+
+    <section class="left">
+
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-location-dot"></i> Endereço de entrega</h2>
+          <a href="checkout.html" class="btn-ghost">Alterar</a>
+        </div>
+
+        <div class="address-box">
+          <div class="address-line">
+            <strong id="nomeClientePagamento">Maria Silva</strong>
+            <span class="tag">Principal</span>
+          </div>
+
+          <p id="enderecoCompletoPagamento" class="muted-text">
+            Rua Exemplo, 123 - Centro, São Paulo - SP
+          </p>
+
+          <p class="muted-text">
+            CEP: <span id="cepClientePagamento">01001-000</span>
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-bag-shopping"></i> Itens do pedido</h2>
+          <span class="badge" id="qtdItensBadgePagamento">2 itens</span>
+        </div>
+
+        <div class="product-list">
+
+          <div class="product">
+            <div class="product-img">📱</div>
+            <div class="product-info">
+              <strong class="product-title">Capa Anti-Impacto Premium</strong>
+              <span class="muted-text">Modelo: iPhone / Samsung</span>
+              <span class="muted-text">Quantidade: 1</span>
+            </div>
+            <div class="product-price">
+              <strong>R$ 79,90</strong>
+            </div>
+          </div>
+
+
+          <div class="product">
+            <div class="product-img">🔌</div>
+            <div class="product-info">
+              <strong class="product-title">Carregador Turbo 20W</strong>
+              <span class="muted-text">USB-C + Cabo</span>
+              <span class="muted-text">Quantidade: 1</span>
+            </div>
+            <div class="product-price">
+              <strong>R$ 89,90</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <aside class="right">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Método de Pagamento</span>
+          </div>
+        </div>
+
+        <div class="card-body pay-grid">
+
+          <label class="pay-option active" data-pay="pix">
+            <input type="radio" name="pagamento" checked />
+            <div class="pay-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <strong>PIX</strong>
+              <div class="muted">Aprovação instantânea</div>
+            </div>
+          </label>
+
+
+          <label class="pay-option" data-pay="card">
+            <input type="radio" name="pagamento" />
+            <div class="pay-icon"><i class="fa-regular fa-credit-card"></i></div>
+            <div>
+              <strong>Cartão de crédito</strong>
+              <div class="muted">Até 12x</div>
+            </div>
+          </label>
+
+
+          <label class="pay-option" data-pay="boleto">
+            <input type="radio" name="pagamento" />
+            <div class="pay-icon"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <strong>Boleto</strong>
+              <div class="muted">Vencimento em 1 dia útil</div>
+            </div>
+          </label>
+
+
+          <div class="pay-details">
+
+            <div class="pay-box show" id="pixBox">
+              <div class="pay-box-title">
+                <i class="fa-solid fa-qrcode"></i>
+                <strong>Pagamento via PIX</strong>
+              </div>
+
+              <p class="muted">
+                Copie o código PIX ou escaneie o QR Code no app do seu banco.
+              </p>
+
+              <div class="pix-area">
+                <div class="pix-code">
+                  <label>Código PIX (copia e cola)</label>
+                  <div class="copy-row">
+                    <input id="pixCode" value="00020126580014BR.GOV.BCB.PIX0136checkoutpix@loja.com5204000053039865406177.995802BR5920LOJA CHECKOUT6009SAO PAULO62130509PEDIDO1236304ABCD" readonly />
+                    <button class="mini-btn" id="copyPixBtn">
+                      <i class="fa-solid fa-copy"></i> Copiar
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pix-fake-qr">
+                  <i class="fa-solid fa-qrcode"></i>
+                  <span>QR Code</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-box" id="cardBox">
+              <div class="pay-box-title">
+                <i class="fa-regular fa-credit-card"></i>
+                <strong>Pagamento com Cartão</strong>
+              </div>
+
+              <div class="card-form">
+                <div class="field">
+                  <label>Nome no cartão</label>
+                  <input type="text" placeholder="Ex: Matheus Anderson" />
+                </div>
+
+                <div class="field">
+                  <label>Número do cartão</label>
+                  <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" />
+                </div>
+
+                <div class="card-row">
+                  <div class="field">
+                    <label>Validade</label>
+                    <input type="text" id="cardDate" placeholder="MM/AA" maxlength="5" />
+                  </div>
+
+                  <div class="field">
+                    <label>CVV</label>
+                    <input type="text" id="cardCvv" placeholder="123" maxlength="3" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Parcelas</label>
+                  <select>
+                    <option>1x de R$ 177,99 (sem juros)</option>
+                    <option>2x de R$ 88,99</option>
+                    <option>3x de R$ 59,33</option>
+                    <option>6x de R$ 29,66</option>
+                    <option>12x de R$ 14,83</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOLETO DETAILS -->
+            <div class="pay-box" id="boletoBox">
+              <div class="pay-box-title">
+                <i class="fa-solid fa-receipt"></i>
+                <strong>Pagamento via Boleto</strong>
+              </div>
+
+              <p class="muted">
+                O boleto será gerado após confirmar o pedido e pode levar até 1 dia útil para compensar.
+              </p>
+
+              <div class="boleto-info">
+                <div class="boleto-line">
+                  <span>Vencimento</span>
+                  <strong>Amanhã</strong>
+                </div>
+                <div class="boleto-line">
+                  <span>Status</span>
+                  <strong class="warning">Aguardando pagamento</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-primary big full" id="btnConfirmarPagamento">
+            <i class="fa-solid fa-check"></i>
+            Confirmar pagamento
+          </button>
+        </div>
+      </div>
+
+    
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-receipt"></i> Resumo do pedido</h2>
+        </div>
+
+        <div class="resume">
+          <div class="row">
+            <span class="muted-text">Subtotal</span>
+            <strong id="subtotalPagamento">R$ 169,80</strong>
+          </div>
+
+          <div class="row">
+            <span class="muted-text">Frete</span>
+            <strong id="freteResumoPagamento">R$ 0,00</strong>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row total">
+            <span>Total</span>
+            <strong id="totalPagamento">R$ 169,80</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card sticky-bottom">
+        <a href="index.html" class="btn-ghost full">
+          <i class="fa-solid fa-arrow-left"></i>
+          Voltar para endereço
+        </a>
+        <p class="tiny muted-text">
+          Seus dados estão seguros com criptografia SSL.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script-pagamento.js"></script>
+</body>
+</html>
